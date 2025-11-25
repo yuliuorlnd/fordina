@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surprise untuk Dina 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #fff9f9;
+      color: #5a4a42;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    h1, h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.2em;
+      margin: 25px 0;
+      color: #ff6b9d;
+      text-shadow: 0 2px 8px rgba(255,107,157,0.2);
+    }
+    button {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #ff6b9d, #ff8eaa);
+      color: white;
+      border: none;
+      padding: 18px 40px;
+      font-size: 1.3em;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 20px;
+      box-shadow: 0 6px 20px rgba(255,107,157,0.4);
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255,107,157,0.6);
+    }
+
+    /* === MEMORY WALL === */
+    .memory-wall {
+      position: relative;
+      width: 100%;
+      height: 75vh;
+      margin: 30px auto;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo-item {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      animation: floatIn 0.8s forwards;
+      z-index: 1;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 8px solid white;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+
+    .photo-item:hover {
+      z-index: 10;
+      transform: scale(1.1) !important;
+      box-shadow: 0 12px 30px rgba(255,107,157,0.4);
+    }
+
+    /* POSISI FOTO */
+    .p1 { top: 30%; left: 40%; transform: rotate(-5deg); animation-delay: 0s; }
+    .p2 { top: 45%; left: 60%; transform: rotate(3deg); animation-delay: 0.1s; }
+    .p3 { top: 25%; left: 25%; transform: rotate(-3deg); animation-delay: 0.2s; }
+    .p4 { top: 60%; left: 35%; transform: rotate(5deg); animation-delay: 0.3s; }
+    .p5 { top: 35%; left: 70%; transform: rotate(-2deg); animation-delay: 0.4s; }
+    .p6 { top: 55%; left: 20%; transform: rotate(4deg); animation-delay: 0.5s; }
+    .p7 { top: 40%; left: 50%; transform: rotate(-1deg); animation-delay: 0.6s; }
+    .p8 { top: 20%; left: 65%; transform: rotate(2deg); animation-delay: 0.7s; }
+    .p9 { top: 50%; left: 45%; transform: rotate(-4deg); animation-delay: 0.8s; }
+    .p10 { top: 65%; left: 55%; transform: rotate(3deg); animation-delay: 0.9s; }
+    .p11 { top: 30%; left: 30%; transform: rotate(-2deg); animation-delay: 1.0s; }
+    .p12 { top: 45%; left: 75%; transform: rotate(1deg); animation-delay: 1.1s; }
+    .p13 { top: 55%; left: 35%; transform: rotate(-3deg); animation-delay: 1.2s; }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .memory-wall {
+        height: 60vh;
+        padding: 0 10px;
+      }
+      .photo-item {
+        width: 120px;
+        height: 120px;
+        position: relative;
+        margin: 10px;
+        top: auto;
+        left: auto;
+        transform: none !important;
+        animation: none !important;
+      }
+      .photo-item img {
+        width: 100%;
+        height: 100%;
+      }
+      h1 { font-size: 2.6em; }
+    }
+
+    /* === GAME BOARD === */
+    #gameBoard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 320px;
+      margin: 30px auto;
+    }
+    .cell {
+      width: 90px;
+      height: 90px;
+      font-size: 2.2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: bold;
+    }
+    .cell:hover {
+      background: #fff0f5;
+      transform: scale(1.03);
+    }
+
+    /* === ROUNDOWN STYLE === */
+    #roundownSlider {
+      width: 100%;
+      max-width: 700px;
+      margin: 30px auto;
+      position: relative;
+    }
+    .roundown-step {
+      padding: 30px;
+      border-radius: 20px;
+      display: none;
+    }
+    .roundown-step.active {
+      display: block;
+    }
+
+    /* === PENUTUP === */
+    #finalDecision {
+      padding: 30px;
+    }
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+    .heart-deco {
+      position: absolute;
+      color: rgba(255,107,157,0.08);
+      font-size: 24px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    #musicControl {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      cursor: pointer;
+      font-size: 20px;
+      z-index: 100;
+      border: 2px solid #ff8eaa;
+    }
+  </style>
+</head>
+<body>
+  <!-- HALAMAN AWAL: TRIGGER MUSIK -->
+  <div id="splashPage" class="page">
+    <h1>💌 Untuk Dina Paramita</h1>
+    <p style="font-size: 1.4em; max-width: 600px;">
+      Ada hadiah kecil dari mas...<br/>
+      Klik di bawah untuk membuka ❤️
+    </p>
+    <button id="startExperienceBtn">🎶 Buka & Dengarkan yaa</button>
+  </div>
+
+  <!-- HALAMAN SAMBUTAN -->
+  <div id="welcomePage" class="page hidden">
+    <h1>Selamat datang, Dina Paramita 💕</h1>
+    <div class="memory-wall">
+      <div class="photo-item p1"><img src="foto1.jpg" alt="Kenangan 1" /></div>
+      <div class="photo-item p2"><img src="foto2.jpg" alt="Kenangan 2" /></div>
+      <div class="photo-item p3"><img src="foto3.jpg" alt="Kenangan 3" /></div>
+      <div class="photo-item p4"><img src="foto4.jpg" alt="Kenangan 4" /></div>
+      <div class="photo-item p5"><img src="foto5.jpg" alt="Kenangan 5" /></div>
+      <div class="photo-item p6"><img src="foto6.jpg" alt="Kenangan 6" /></div>
+      <div class="photo-item p7"><img src="foto7.jpg" alt="Kenangan 7" /></div>
+      <div class="photo-item p8"><img src="foto8.jpg" alt="Kenangan 8" /></div>
+      <div class="photo-item p9"><img src="foto9.jpg" alt="Kenangan 9" /></div>
+      <div class="photo-item p10"><img src="foto10.jpg" alt="Kenangan 10" /></div>
+      <div class="photo-item p11"><img src="foto11.jpg" alt="Kenangan 11" /></div>
+      <div class="photo-item p12"><img src="foto12.jpg" alt="Kenangan 12" /></div>
+      <div class="photo-item p13"><img src="foto13.jpg" alt="Kenangan 13" /></div>
+    </div>
+
+    <!-- 💖 KATA-KATA ROMANTIS -->
+    <div class="romantic-message" style="margin: 25px 0; max-width: 650px; opacity: 0; animation: fadeIn 1.8s forwards 0.8s;">
+      <p style="font-size: 1.3em; line-height: 1.7; color: #5a4a42;">
+        Din, setiap kali mas melihat senyummu, dunia terasa berhenti sejenak.<br/>
+        Dari 13 foto ini, mas masih belum bisa memilih mana yang paling indah —<br/>
+        karena disetiap momen kita, matamu selalu bersinar sama cantiknya, .<br/>
+        Terima kasih sudah menjadi bagian terindah dalam hidupku. ❤️
+      </p>
+    </div>
+
+    <p>Mas sudah menyiapkan sesuatu buat kamu...<br/>Tapi kamu harus menang dulu dari mas yaa</p>
+    <button id="startBtn">Kalahan Aku & Ambil Hadiahnya!</button>
+  </div>
+
+  <!-- HALAMAN GAME -->
+  <div id="gamePage" class="page hidden">
+    <h2>Kalahkan Orland! (Kamu: X | Orland: O)</h2>
+    <div id="gameBoard">
+      <div class="cell" data-index="0"></div>
+      <div class="cell" data-index="1"></div>
+      <div class="cell" data-index="2"></div>
+      <div class="cell" data-index="3"></div>
+      <div class="cell" data-index="4"></div>
+      <div class="cell" data-index="5"></div>
+      <div class="cell" data-index="6"></div>
+      <div class="cell" data-index="7"></div>
+      <div class="cell" data-index="8"></div>
+    </div>
+    <button id="restartBtn">Main Lagi</button>
+  </div>
+
+ <!-- HALAMAN ROUNDOWN -->
+  <div id="roundownPage" class="page hidden">
+    <h2>Ini Rencana Kita Besok Sabtu Din 💖</h2>
+    <div id="roundownSlider">
+      <div class="roundown-step active" id="step1" style="background: linear-gradient(135deg, #fff0f0, #ffe6e6);">
+        <div style="font-size: 60px; margin: 20px 0;">🚗</div>
+        <h3>Mas Jemput Kamu</h3>
+        <p>Sabtu sore mas ke bogor, kita akan ketemu di bogor yaa!</p>
+      </div>
+      <div class="roundown-step" id="step2" style="background: linear-gradient(135deg, #e6f7ee, #d1f0e0);">
+        <div style="font-size: 60px; margin: 20px 0;">👟</div>
+        <h3>Jalan-Jalan Keliling Bogor</h3>
+        <p>Kita eksplor semua sudut kota bogor yaa</p>
+      </div>
+      <div class="roundown-step" id="step3" style="background: linear-gradient(135deg, #1a1a2e, #16213e); color: white;">
+        <div style="font-size: 60px; margin: 20px 0;">🎬</div>
+        <h3>Netflix & Chill</h3>
+        <p>Nonton Film favoritmu </p>
+      </div>
+      <div class="roundown-step" id="step4" style="background: linear-gradient(135deg, #fdf5e6, #f5e6d3);">
+        <div style="font-size: 60px; margin: 20px 0; position: relative;">☕</div>
+        <h3>Nongkrong di Kafe Favorit</h3>
+        <p>Ngobrol sampai malam, tentang kita kedepannya</p>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; width: 100%; max-width: 700px; margin-top: 20px;">
+      <button id="prevRoundown" style="background: #ccc; color: #555;">⬅️ Sebelumnya</button>
+      <button id="nextRoundown">Selanjutnya ➡️</button>
+    </div>
+    <button id="proceedToDecision" style="margin-top: 20px;">❤️ Selesai! Lanjut ke Keputusan</button>
+  </div>
+
+
+  <!-- HALAMAN KEPUTUSAN DENGAN NOTIFIKASI -->
+  <div id="finalDecision" class="page hidden">
+    <div class="confetti" id="confetti"></div>
+    <h2>Mau wujudkan rencana ini, Din? 💕</h2>
+    <p>Kita habiskan weekend besok bersama yaa</p>
+    
+    <!-- TOMBOL DENGAN NOTIFIKASI -->
+    <button onclick="submitResponse('Yay! ❤️')" style="background: linear-gradient(135deg, #ff6b9d, #ff8eaa);">❤️ Yay!</button>
+    <button onclick="submitResponse('Nay… 💔')" style="background: linear-gradient(135deg, #9e9e9e, #757575); margin-left: 20px;">💔 Nay…</button>
+
+    <div id="acceptMessage" class="hidden" style="margin-top: 25px; color: #d32f2f; font-weight: bold;">
+      Yey! Aku senang banget 💕<br/>Sampai jumpa besok sabtu, sayang!
+    </div>
+    <div id="declineMessage" class="hidden" style="margin-top: 25px; color: #555;">
+      Gapapa sayang… Aku tetap di sini, kapan pun kamu siap ❤️
+    </div>
+  </div>
+
+  <!-- KONTROL MUSIK -->
+  <div id="musicControl">🔇</div>
+
+  <!-- AUDIO -->
+  <audio id="welcomeAudio" src="welcome.mp3" preload="auto"></audio>
+  <audio id="gameAudio" src="game.mp3" preload="auto"></audio>
+  <audio id="rewardAudio" src="reward.mp3" preload="auto"></audio>
+
+  <script>
+    // === ELEMENT ===
+    const splashPage = document.getElementById('splashPage');
+    const welcomePage = document.getElementById('welcomePage');
+    const gamePage = document.getElementById('gamePage');
+    const roundownPage = document.getElementById('roundownPage');
+    const finalDecision = document.getElementById('finalDecision');
+    
+    const startExperienceBtn = document.getElementById('startExperienceBtn');
+    const startBtn = document.getElementById('startBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const proceedToDecision = document.getElementById('proceedToDecision');
+    const musicControl = document.getElementById('musicControl');
+    
+    const welcomeAudio = document.getElementById('welcomeAudio');
+    const gameAudio = document.getElementById('gameAudio');
+    const rewardAudio = document.getElementById('rewardAudio');
+
+    let currentAudio = null;
+    let isMuted = false;
+    let audioUnlocked = false;
+
+    // === 1. TRIGGER AWAL ===
+    startExperienceBtn.addEventListener('click', () => {
+      welcomeAudio.play().catch(e => {
+        [welcomeAudio, gameAudio, rewardAudio].forEach(audio => {
+          audio.play().then(() => audio.pause()).catch(err => console.log("Unlock:", err));
+        });
+        welcomeAudio.play().catch(e => console.log("Still failed:", e));
+      });
+      audioUnlocked = true;
+      currentAudio = welcomeAudio;
+      splashPage.classList.add('hidden');
+      welcomePage.classList.remove('hidden');
+    });
+
+    // === 2. FUNGSI NOTIFIKASI KE FORMSPREE ===
+    function submitResponse(answer) {
+      // Kirim data ke Formspree
+      fetch('https://formspree.io/f/xyzanpkl', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          dari: 'Dina Paramitha',
+          jawaban: answer,
+          waktu: new Date().toLocaleString('id-ID')
+        }),
+        mode: 'no-cors' // Penting agar jalan di GitHub Pages
+      }).then(() => {
+        console.log("Notifikasi terkirim ke Orland!");
+      }).catch(err => {
+        console.log("Gagal kirim notifikasi:", err);
+      });
+
+      // Tampilkan pesan
+      if (answer.includes('Yay')) {
+        document.getElementById('acceptMessage').classList.remove('hidden');
+      } else {
+        document.getElementById('declineMessage').classList.remove('hidden');
+      }
+    }
+
+    // === 3. SISA SCRIPT SAMA ===
+    function playAudio(audioElement) {
+      if (!audioUnlocked) return;
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      if (!isMuted) {
+        audioElement.play().catch(e => console.log("Gagal putar:", e));
+      }
+      currentAudio = audioElement;
+    }
+
+    musicControl.addEventListener('click', () => {
+      isMuted = !isMuted;
+      musicControl.textContent = isMuted ? '🔇' : '🎶';
+      if (currentAudio && !isMuted) currentAudio.play();
+      else if (currentAudio) currentAudio.pause();
+    });
+
+    startBtn.addEventListener('click', () => {
+      welcomePage.classList.add('hidden');
+      gamePage.classList.remove('hidden');
+      playAudio(gameAudio);
+      resetGame();
+    });
+
+    restartBtn.addEventListener('click', () => {
+      gamePage.classList.add('hidden');
+      welcomePage.classList.remove('hidden');
+      playAudio(welcomeAudio);
+    });
+
+    proceedToDecision.addEventListener('click', () => {
+      roundownPage.classList.add('hidden');
+      finalDecision.classList.remove('hidden');
+      createConfetti();
+    });
+
+    // === GAME LOGIC ===
+    let board = Array(9).fill(null);
+    function resetGame() {
+      board = Array(9).fill(null);
+      document.querySelectorAll('.cell').forEach(cell => {
+        cell.textContent = '';
+        cell.style.color = '#ff6b9d';
+      });
+    }
+
+    function checkWinner() {
+      const winPatterns = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      for (const [a,b,c] of winPatterns) {
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) return board[a];
+      }
+      return board.includes(null) ? null : 'draw';
+    }
+
+    document.querySelectorAll('.cell').forEach(cell => {
+      cell.addEventListener('click', () => {
+        const i = parseInt(cell.dataset.index);
+        if (board[i] !== null) return;
+        board[i] = 'X';
+        cell.textContent = 'X';
+        cell.style.color = '#d32f2f';
+
+        const res = checkWinner();
+        if (res) {
+          if (res === 'X') {
+            setTimeout(() => {
+              gamePage.classList.add('hidden');
+              roundownPage.classList.remove('hidden');
+              playAudio(rewardAudio);
+            }, 600);
+          } else {
+            setTimeout(() => {
+              alert(res === 'draw' ? "Seri! Coba lagi ya sayang ❤️" : "Orland menang! Ayo coba lagi 💪");
+              resetGame();
+            }, 300);
+          }
+          return;
+        }
+
+        setTimeout(() => {
+          const empty = board.map((v, idx) => v === null ? idx : null).filter(v => v !== null);
+          if (empty.length === 0) {
+            alert("Seri! Coba lagi ya sayang ❤️");
+            resetGame();
+            return;
+          }
+          const rand = empty[Math.floor(Math.random() * empty.length)];
+          board[rand] = 'O';
+          document.querySelector(`.cell[data-index="${rand}"]`).textContent = 'O';
+          const res2 = checkWinner();
+          if (res2 && res2 !== 'X') {
+            setTimeout(() => {
+              alert("Orland menang! Ayo coba lagi 💪");
+              resetGame();
+            }, 300);
+          }
+        }, 600);
+      });
+    });
+
+    // === ROUNDOWN NAVIGASI ===
+    let currentStep = 1;
+    const totalSteps = 4;
+    function showStep(step) {
+      document.querySelectorAll('.roundown-step').forEach(el => el.classList.remove('active'));
+      document.getElementById(`step${step}`).classList.add('active');
+      document.getElementById('prevRoundown').disabled = (step === 1);
+      document.getElementById('nextRoundown').textContent = (step === totalSteps) ? 'Selesai ➡️' : 'Selanjutnya ➡️';
+    }
+    document.getElementById('nextRoundown').addEventListener('click', () => {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        showStep(currentStep);
+      } else {
+        roundownPage.classList.add('hidden');
+        finalDecision.classList.remove('hidden');
+        createConfetti();
+      }
+    });
+    document.getElementById('prevRoundown').addEventListener('click', () => {
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    });
+    showStep(1);
+
+    // === CONFETTI ===
+    function createConfetti() {
+      const cont = document.getElementById('confetti');
+      cont.innerHTML = '';
+      const colors = ['#ff6b9d', '#ff8eaa', '#ffd1dc', '#29b6f6', '#69f0ae', '#ffeb3b'];
+      for (let i = 0; i < 200; i++) {
+        const piece = document.createElement('div');
+        piece.style.position = 'absolute';
+        piece.style.width = (Math.random() * 12 + 6) + 'px';
+        piece.style.height = piece.style.width;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.top = '-30px';
+        piece.style.opacity = '0.9';
+        cont.appendChild(piece);
+        piece.animate(
+          [
+            { transform: 'translateY(0) rotate(0deg)', opacity: 0.9 },
+            { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+          ],
+          { duration: 4000 + Math.random() * 3000, easing: 'cubic-bezier(0.1, 0.9, 0.4, 1)' }
+        ).onfinish = () => piece.remove();
+      }
+    }
+  </script>
+</body>
+</html>
